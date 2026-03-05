@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ancient Language Analyzer</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+body.dark-mode {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.3);
+    padding: 50px;
+    max-width: 800px;
+    width: 100%;
+    animation: slideIn 0.5s ease;
+}
+
+body.dark-mode .container {
+    background: #1e1e2e;
+    color: #fff;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+    font-size: 2.5em;
+    flex: 1;
+}
+
+body.dark-mode h1 {
+    color: #fff;
+}
+
+.theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.2) rotate(20deg);
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 0.95em;
+    margin-bottom: 40px;
+}
+
+body.dark-mode .subtitle {
+    color: #aaa;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+
+body.dark-mode label {
+    color: #ddd;
+}
+
+textarea {
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1em;
+    font-family: 'Courier New', monospace;
+    resize: vertical;
+    min-height: 150px;
+    transition: all 0.3s;
+    background: white;
+    color: #333;
+}
+
+body.dark-mode textarea {
+    background: #2a2a3e;
+    color: #fff;
+    border-color: #444;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 15px rgba(102, 126, 234, 0.4);
+}
+
+.options {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    background: #f8f9ff;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+body.dark-mode .options {
+    background: #2a2a3e;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #667eea;
+}
+
+label.option-label {
+    margin: 0;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    flex: 1;
+    padding: 14px 40px;
+    font-size: 1.05em;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    min-width: 150px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.5);
+}
+
+button:active {
+    transform: translateY(-1px);
+}
+
+.sample-section {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid #e0e0e0;
+}
+
+body.dark-mode .sample-section {
+    border-top-color: #444;
+}
+
+.sample-section h3 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+body.dark-mode .sample-section h3 {
+    color: #ddd;
+}
+
+.sample-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.sample-btn {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 10px 15px;
+    font-size: 0.9em;
+    border-radius: 8px;
+}
+
+.sample-btn:hover {
+    transform: scale(1.05);
+}
+
+.info-box {
+    background: #f0f7ff;
+    border-left: 4px solid #667eea;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #444;
+}
+
+body.dark-mode .info-box {
+    background: #2a2a3e;
+    color: #aaa;
+    border-left-color: #667eea;
+}
+
+.info-box strong {
+    color: #333;
+}
+
+body.dark-mode .info-box strong {
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 30px;
+    }
+    
+    h1 {
+        font-size: 1.8em;
+    }
+    
+    .options {
+        flex-direction: column;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🔤 Ancient Language Analyzer</h1>
+        <button class="theme-toggle" onclick="toggleDarkMode()" title="Toggle dark mode">🌙</button>
+    </div>
+    <p class="subtitle">Decode and analyze ancient texts with advanced linguistic intelligence</p>
+    
+    <form action="/analyze" method="post">
+        <div class="form-group">
+            <label for="text">📝 Enter Your Text or Symbols</label>
+            <textarea id="text" name="ancient_text" placeholder="Paste your ancient text, symbols, or unknown language here..." required></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label>⚙️ Analysis Options</label>
+            <div class="options">
+                <div class="option">
+                    <input type="checkbox" id="freq" name="frequency" checked>
+                    <label for="freq" class="option-label">Frequency</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="patterns" name="patterns" checked>
+                    <label for="patterns" class="option-label">Patterns</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="stats" name="stats" checked>
+                    <label for="stats" class="option-label">Statistics</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="insights" name="insights" checked>
+                    <label for="insights" class="option-label">AI Insights</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="vowels" name="vowels" checked>
+                    <label for="vowels" class="option-label">Vowel Analysis</label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="button-group">
+            <button type="submit">🔍 Analyze Now</button>
+        </div>
+    </form>
+    
+    <div class="sample-section">
+        <h3>📚 Try Sample Texts</h3>
+        <div class="sample-grid">
+            <button type="button" class="sample-btn" onclick="loadSample('hello')">English</button>
+            <button type="button" class="sample-btn" onclick="loadSample('हेलो')">Devanagari</button>
+            <button type="button" class="sample-btn" onclick="loadSample('αβγδεζηθικλμνξοπρστυφχψω')">Greek</button>
+            <button type="button" class="sample-btn" onclick="loadSample('абвгдежзийклмнопрстуфхцчшщъыьэюя')">Cyrillic</button>
+            <button type="button" class="sample-btn" onclick="loadSample('абракадабра')">Repeat Test</button>
+            <button type="button" class="sample-btn" onclick="loadSample('programming is fun')">English 2</button>
+        </div>
+    </div>
+    
+    <div class="info-box">
+        <strong>💡 Tip:</strong> Upload any text to analyze its linguistic properties. The analyzer detects vowels, consonants, patterns, complexity, and provides AI-powered insights about the writing system.
+    </div>
+</div>
+
+<script>
+function loadSample(text) {
+    document.getElementById('text').value = text;
+    document.getElementById('text').focus();
+}
+
+function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+    localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+}
+
+// Load dark mode preference
+if (localStorage.getItem('darkMode') === 'true') {
+    document.body.classList.add('dark-mode');
+}
+</script>
+</body>
+</html>
